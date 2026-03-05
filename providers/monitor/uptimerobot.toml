@@ -1,0 +1,34 @@
+[provider]
+id = "uptimerobot"
+name = "UptimeRobot"
+category = "monitor"
+version = "1.0.0"
+description = "UptimeRobot uptime monitoring"
+icon = "🤖"
+
+[auth]
+type = "form"
+token_env = "UPTIMEROBOT_API_KEY"
+token_ref = "uptimerobot_api_key"
+form_field = "api_key"
+
+# POST /v2/getMonitors
+[endpoints.monitors]
+method = "POST"
+url = "https://api.uptimerobot.com/v2/getMonitors"
+body = '{"format": "json", "logs": 1}'
+content_type = "application/x-www-form-urlencoded"
+
+# POST /v2/getAlertContacts
+[endpoints.alerts]
+method = "POST"
+url = "https://api.uptimerobot.com/v2/getAlertContacts"
+body = '{"format": "json"}'
+content_type = "application/x-www-form-urlencoded"
+
+[response_mapping]
+status_path = "monitors"
+url_path = "url"
+id_path = "id"
+
+[defaults]

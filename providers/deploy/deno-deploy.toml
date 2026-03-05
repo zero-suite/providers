@@ -1,0 +1,45 @@
+[provider]
+id = "deno-deploy"
+name = "Deno Deploy"
+category = "deploy"
+version = "1.0.0"
+description = "Deno Deploy global serverless platform"
+icon = "🦕"
+
+[auth]
+type = "bearer"
+token_env = "DENO_DEPLOY_TOKEN"
+token_ref = "deno_deploy_token"
+
+# POST /v1/projects/{projectId}/deployments
+[endpoints.deploy]
+method = "POST"
+url = "https://api.deno.com/v1/projects/{{project_id}}/deployments"
+content_type = "application/json"
+
+# GET deployment status
+[endpoints.status]
+method = "GET"
+url = "https://api.deno.com/v1/projects/{{project_id}}/deployments/{{deploy_id}}"
+
+# GET list deployments
+[endpoints.list]
+method = "GET"
+url = "https://api.deno.com/v1/projects/{{project_id}}/deployments"
+
+[endpoints.list.query]
+limit = "{{limit}}"
+
+# GET build logs
+[endpoints.logs]
+method = "GET"
+url = "https://api.deno.com/v1/projects/{{project_id}}/deployments/{{deploy_id}}/build_logs"
+
+# Deno states: pending, success, failed
+[response_mapping]
+status_path = "status"
+url_path = "domains.0"
+id_path = "id"
+error_path = "build_logs"
+
+[defaults]

@@ -1,0 +1,44 @@
+[provider]
+id = "openai"
+name = "OpenAI"
+category = "cost"
+version = "1.0.0"
+description = "GPT, DALL-E and Whisper API usage and cost tracking"
+icon = "🧠"
+
+[auth]
+type = "bearer"
+token_env = "OPENAI_ADMIN_KEY"
+token_ref = "openai_admin_key"
+
+# GET /v1/organization/costs — daily cost breakdown
+# Note: start_time and end_time are Unix timestamps (seconds)
+[endpoints.costs]
+method = "GET"
+url = "https://api.openai.com/v1/organization/costs"
+
+[endpoints.costs.query]
+start_time = "{{start_unix}}"
+end_time = "{{end_unix}}"
+bucket_width = "1d"
+limit = "31"
+
+# GET /v1/organization/usage/completions — token-level usage
+[endpoints.usage]
+method = "GET"
+url = "https://api.openai.com/v1/organization/usage/completions"
+
+[endpoints.usage.query]
+start_time = "{{start_unix}}"
+end_time = "{{end_unix}}"
+bucket_width = "1d"
+
+# Costs: data[].results[].amount.value is USD spend
+[response_mapping]
+cost_path = "data"
+amount_path = "results.0.amount.value"
+model_path = "results.0.line_item"
+tokens_in_path = "results.0.n_context_tokens_total"
+tokens_out_path = "results.0.n_generated_tokens_total"
+
+[defaults]

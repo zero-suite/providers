@@ -1,0 +1,16 @@
+[provider]
+id = "google-gemini"
+name = "Google Gemini"
+category = "cost"
+version = "1.0.0"
+description = "Google AI (Gemini) API usage and quota tracking"
+icon = "💎"
+
+[auth]
+type = "api_key"
+query_param = "key"
+token_env = "GOOGLE_AI_API_KEY"
+
+[endpoints.usage]
+method = "GET"
+url = "https://generativelanguage.googleapis.com/v1/usage"

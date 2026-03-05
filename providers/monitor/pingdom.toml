@@ -1,0 +1,43 @@
+[provider]
+id = "pingdom"
+name = "Pingdom"
+category = "monitor"
+version = "1.0.0"
+description = "SolarWinds Pingdom website monitoring"
+icon = "🏓"
+
+[auth]
+type = "bearer"
+token_env = "PINGDOM_API_TOKEN"
+token_ref = "pingdom_api_token"
+
+# GET /api/3.1/checks
+[endpoints.monitors]
+method = "GET"
+url = "https://api.pingdom.com/api/3.1/checks"
+
+# GET /api/3.1/results/{checkid}
+[endpoints.results]
+method = "GET"
+url = "https://api.pingdom.com/api/3.1/results/{{check_id}}"
+
+[endpoints.results.query]
+limit = "{{limit}}"
+from = "{{start_date}}"
+to = "{{end_date}}"
+
+# GET /api/3.1/summary.outage/{checkid}
+[endpoints.outages]
+method = "GET"
+url = "https://api.pingdom.com/api/3.1/summary.outage/{{check_id}}"
+
+[endpoints.outages.query]
+from = "{{start_date}}"
+to = "{{end_date}}"
+
+[response_mapping]
+status_path = "checks"
+url_path = "hostname"
+id_path = "id"
+
+[defaults]

@@ -1,0 +1,40 @@
+[provider]
+id = "checkly"
+name = "Checkly"
+category = "monitor"
+version = "1.0.0"
+description = "Checkly API and browser monitoring"
+icon = "✅"
+
+[auth]
+type = "bearer"
+token_env = "CHECKLY_API_KEY"
+token_ref = "checkly_api_key"
+
+[auth.headers]
+X-Checkly-Account = "{{account_id}}"
+
+# GET /v1/checks
+[endpoints.monitors]
+method = "GET"
+url = "https://api.checklyhq.com/v1/checks"
+
+# GET /v1/check-results/{checkId}
+[endpoints.results]
+method = "GET"
+url = "https://api.checklyhq.com/v1/check-results/{{check_id}}"
+
+[endpoints.results.query]
+limit = "{{limit}}"
+
+# GET /v1/check-alerts
+[endpoints.alerts]
+method = "GET"
+url = "https://api.checklyhq.com/v1/check-alerts"
+
+[response_mapping]
+status_path = ""
+url_path = "request.url"
+id_path = "id"
+
+[defaults]

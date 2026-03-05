@@ -1,0 +1,39 @@
+[provider]
+id = "datadog-logs"
+name = "Datadog Logs"
+category = "log"
+version = "1.0.0"
+description = "Datadog log search and analytics"
+icon = "🐕"
+
+[auth]
+type = "header"
+token_env = "DD_API_KEY"
+token_ref = "dd_api_key"
+header_name = "DD-API-KEY"
+
+# POST /api/v2/logs/events/search — search logs
+[endpoints.logs]
+method = "POST"
+url = "https://api.datadoghq.com/api/v2/logs/events/search"
+body = '{"filter": {"query": "{{query}}", "from": "{{start_date}}T00:00:00Z", "to": "{{end_date}}T23:59:59Z"}, "page": {"limit": {{limit}}}}'
+content_type = "application/json"
+
+# GET /api/v2/logs/events — list log events
+[endpoints.tail]
+method = "GET"
+url = "https://api.datadoghq.com/api/v2/logs/events"
+
+[endpoints.tail.query]
+filter_from = "now-1h"
+page_limit = "{{limit}}"
+sort = "-timestamp"
+
+[response_mapping]
+log_path = "data"
+log_message_path = "attributes.message"
+log_level_path = "attributes.status"
+log_timestamp_path = "attributes.timestamp"
+log_source_path = "attributes.service"
+
+[defaults]

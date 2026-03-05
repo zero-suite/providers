@@ -1,0 +1,10 @@
+[provider]
+id = "datadog"
+name = "Datadog"
+category = "monitor"
+version = "1.0.0"
+description = "Datadog log ingestion and alerting"
+
+[auth]
+type = "bearer"
+token_env = "DATADOG_API_KEY"

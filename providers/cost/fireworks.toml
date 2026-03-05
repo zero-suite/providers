@@ -1,0 +1,37 @@
+[provider]
+id = "fireworks"
+name = "Fireworks AI"
+category = "cost"
+version = "1.0.0"
+description = "Fireworks AI inference API usage and cost tracking"
+icon = "🎆"
+
+[auth]
+type = "bearer"
+token_env = "FIREWORKS_API_KEY"
+token_ref = "fireworks_api_key"
+
+[endpoints.costs]
+method = "GET"
+url = "https://api.fireworks.ai/v1/accounts/usage"
+
+[endpoints.costs.query]
+start_date = "{{start_date}}"
+end_date = "{{end_date}}"
+
+[endpoints.usage]
+method = "GET"
+url = "https://api.fireworks.ai/v1/accounts/usage/details"
+
+[endpoints.usage.query]
+start_date = "{{start_date}}"
+end_date = "{{end_date}}"
+
+[response_mapping]
+cost_path = "data"
+amount_path = "total_cost"
+model_path = "model"
+tokens_in_path = "input_tokens"
+tokens_out_path = "output_tokens"
+
+[defaults]

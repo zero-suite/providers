@@ -1,0 +1,42 @@
+[provider]
+id = "papertrail"
+name = "Papertrail"
+category = "log"
+version = "1.0.0"
+description = "SolarWinds Papertrail cloud log management"
+icon = "📜"
+
+[auth]
+type = "header"
+token_env = "PAPERTRAIL_TOKEN"
+token_ref = "papertrail_token"
+header_name = "X-Papertrail-Token"
+
+# GET /api/v1/events/search — search logs
+[endpoints.logs]
+method = "GET"
+url = "https://papertrailapp.com/api/v1/events/search.json"
+
+[endpoints.logs.query]
+q = "{{query}}"
+min_time = "{{start_date}}T00:00:00Z"
+max_time = "{{end_date}}T23:59:59Z"
+limit = "{{limit}}"
+
+# GET /api/v1/events/tail — tail logs
+[endpoints.tail]
+method = "GET"
+url = "https://papertrailapp.com/api/v1/events/search.json"
+
+[endpoints.tail.query]
+tail = "true"
+limit = "{{limit}}"
+
+[response_mapping]
+log_path = "events"
+log_message_path = "message"
+log_level_path = "severity"
+log_timestamp_path = "received_at"
+log_source_path = "source_name"
+
+[defaults]

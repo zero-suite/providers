@@ -1,0 +1,46 @@
+[provider]
+id = "github-pages"
+name = "GitHub Pages"
+category = "deploy"
+version = "1.0.0"
+description = "Static site hosting via GitHub Pages + Actions"
+icon = "🐙"
+
+[auth]
+type = "bearer"
+token_env = "GITHUB_TOKEN"
+token_ref = "github_token"
+
+# POST /repos/{owner}/{repo}/pages/deployments
+[endpoints.deploy]
+method = "POST"
+url = "https://api.github.com/repos/{{owner}}/{{repo}}/pages/deployments"
+body = '{"artifact_url": "{{artifact_url}}", "environment": "github-pages"}'
+content_type = "application/json"
+
+# GET deployment status
+[endpoints.status]
+method = "GET"
+url = "https://api.github.com/repos/{{owner}}/{{repo}}/pages/deployments/{{deploy_id}}"
+
+# GET pages build status
+[endpoints.list]
+method = "GET"
+url = "https://api.github.com/repos/{{owner}}/{{repo}}/pages/builds"
+
+[endpoints.list.query]
+per_page = "{{limit}}"
+
+# GET logs via Actions run
+[endpoints.logs]
+method = "GET"
+url = "https://api.github.com/repos/{{owner}}/{{repo}}/actions/runs/{{run_id}}/logs"
+
+# GitHub Pages states: deployment_in_progress, synced_to_primary, errored
+[response_mapping]
+status_path = "status"
+url_path = "page_url"
+id_path = "id"
+error_path = "error.message"
+
+[defaults]

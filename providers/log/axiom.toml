@@ -1,0 +1,36 @@
+[provider]
+id = "axiom"
+name = "Axiom"
+category = "log"
+version = "1.0.0"
+description = "Axiom serverless log analytics"
+icon = "📊"
+
+[auth]
+type = "bearer"
+token_env = "AXIOM_TOKEN"
+token_ref = "axiom_token"
+
+# POST /v1/datasets/{dataset}/query — query logs
+[endpoints.logs]
+method = "POST"
+url = "https://api.axiom.co/v1/datasets/{{dataset}}/query"
+body = '{"startTime": "{{start_date}}T00:00:00Z", "endTime": "{{end_date}}T23:59:59Z", "limit": {{limit}}}'
+content_type = "application/json"
+
+# POST /v1/datasets/_apl — APL query
+[endpoints.search]
+method = "POST"
+url = "https://api.axiom.co/v1/datasets/_apl"
+body = '{"apl": "{{query}}", "startTime": "{{start_date}}T00:00:00Z", "endTime": "{{end_date}}T23:59:59Z"}'
+content_type = "application/json"
+
+[response_mapping]
+log_path = "matches"
+log_message_path = "data._raw"
+log_level_path = "data.level"
+log_timestamp_path = "data._time"
+log_source_path = "data.source"
+
+[defaults]
+dataset = "default"

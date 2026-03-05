@@ -1,0 +1,15 @@
+[provider]
+id = "axiom"
+name = "Axiom"
+category = "monitor"
+version = "1.0.0"
+description = "Axiom structured log storage and query"
+icon = "🔍"
+
+[auth]
+type = "bearer"
+token_env = "AXIOM_TOKEN"
+
+[endpoints.query]
+method = "POST"
+url = "https://api.axiom.co/v1/datasets/{{dataset}}/query"

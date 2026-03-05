@@ -1,0 +1,16 @@
+[provider]
+id = "railway"
+name = "Railway"
+category = "log"
+version = "1.0.0"
+description = "Railway deployment logs via GraphQL API"
+icon = "🚂"
+
+[auth]
+type = "bearer"
+token_env = "RAILWAY_TOKEN"
+
+[endpoints.logs]
+method = "POST"
+url = "https://backboard.railway.app/graphql/v2"
+content_type = "application/json"

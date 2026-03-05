@@ -1,0 +1,34 @@
+[provider]
+id = "betteruptime"
+name = "Better Uptime"
+category = "monitor"
+version = "1.0.0"
+description = "Better Stack uptime monitoring and status pages"
+icon = "⬆️"
+
+[auth]
+type = "bearer"
+token_env = "BETTERUPTIME_TOKEN"
+token_ref = "betteruptime_token"
+
+# GET /api/v2/monitors
+[endpoints.monitors]
+method = "GET"
+url = "https://betteruptime.com/api/v2/monitors"
+
+# GET /api/v2/incidents
+[endpoints.incidents]
+method = "GET"
+url = "https://betteruptime.com/api/v2/incidents"
+
+# GET /api/v2/heartbeats
+[endpoints.heartbeats]
+method = "GET"
+url = "https://betteruptime.com/api/v2/heartbeats"
+
+[response_mapping]
+status_path = "data"
+url_path = "attributes.url"
+id_path = "id"
+
+[defaults]

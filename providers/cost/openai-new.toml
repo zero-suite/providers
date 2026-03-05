@@ -1,0 +1,23 @@
+[provider]
+id = "openai"
+name = "OpenAI"
+category = "cost"
+version = "1.1.0"
+description = "OpenAI API usage tracking (GPT-4, GPT-3.5, DALL-E, Whisper, Embeddings)"
+icon = "🤖"
+
+[auth]
+type = "bearer"
+token_env = "OPENAI_API_KEY"
+
+[endpoints.usage]
+method = "GET"
+url = "https://api.openai.com/v1/usage"
+
+[endpoints.usage.query]
+date = "{{date}}"
+
+[response_mapping]
+total_requests_path = "data.total_requests"
+total_tokens_path = "data.total_tokens"
+cost_usd_path = "data.total_cost"

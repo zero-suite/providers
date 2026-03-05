@@ -1,0 +1,43 @@
+[provider]
+id = "netlify"
+name = "Netlify"
+category = "deploy"
+version = "1.0.0"
+description = "Web platform for modern sites — build, deploy, scale"
+icon = "🌐"
+
+[auth]
+type = "bearer"
+token_env = "NETLIFY_AUTH_TOKEN"
+token_ref = "netlify_auth_token"
+
+# POST /api/v1/sites/{site_id}/builds — trigger new build/deploy
+[endpoints.deploy]
+method = "POST"
+url = "https://api.netlify.com/api/v1/sites/{{site_id}}/builds"
+content_type = "application/json"
+
+# GET /api/v1/deploys/{deploy_id} — get deployment status
+[endpoints.status]
+method = "GET"
+url = "https://api.netlify.com/api/v1/deploys/{{deploy_id}}"
+
+# GET /api/v1/sites/{site_id}/deploys — list deployments
+[endpoints.list]
+method = "GET"
+url = "https://api.netlify.com/api/v1/sites/{{site_id}}/deploys"
+
+# POST /api/v1/sites/{site_id}/rollback — rollback to previous deploy
+[endpoints.rollback]
+method = "POST"
+url = "https://api.netlify.com/api/v1/sites/{{site_id}}/rollback"
+content_type = "application/json"
+
+# Netlify states: queued, building, pending_publication, ready, error
+[response_mapping]
+status_path = "state"
+url_path = "url"
+id_path = "id"
+error_path = "error_message"
+
+[defaults]

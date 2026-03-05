@@ -1,0 +1,30 @@
+[provider]
+id = "openrouter"
+name = "OpenRouter"
+category = "cost"
+version = "1.0.0"
+description = "OpenRouter AI gateway usage and cost tracking"
+icon = "🔀"
+
+[auth]
+type = "bearer"
+token_env = "OPENROUTER_API_KEY"
+token_ref = "openrouter_api_key"
+
+# OpenRouter exposes credit balance and usage via auth key info
+[endpoints.costs]
+method = "GET"
+url = "https://openrouter.ai/api/v1/auth/key"
+
+[endpoints.usage]
+method = "GET"
+url = "https://openrouter.ai/api/v1/auth/key"
+
+[response_mapping]
+cost_path = "data"
+amount_path = "usage"
+model_path = "label"
+tokens_in_path = "rate_limit.requests"
+tokens_out_path = "rate_limit.interval"
+
+[defaults]

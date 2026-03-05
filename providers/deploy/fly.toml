@@ -1,0 +1,44 @@
+[provider]
+id = "fly"
+name = "Fly.io"
+category = "deploy"
+version = "1.0.0"
+description = "Run apps close to users — Machines API for global deployment"
+icon = "🪁"
+
+[auth]
+type = "bearer"
+token_env = "FLY_API_TOKEN"
+token_ref = "fly_api_token"
+
+# POST /v1/apps/{app_name}/machines — create/deploy machine
+[endpoints.deploy]
+method = "POST"
+url = "https://api.machines.dev/v1/apps/{{app_name}}/machines"
+body = '{"config": {"image": "{{image}}", "env": {}, "services": [{"ports": [{"port": 443, "handlers": ["http", "tls"]}, {"port": 80, "handlers": ["http"]}], "protocol": "tcp", "internal_port": {{internal_port}}}]}}'
+content_type = "application/json"
+
+# GET /v1/apps/{app_name}/machines/{machine_id} — get machine status
+[endpoints.status]
+method = "GET"
+url = "https://api.machines.dev/v1/apps/{{app_name}}/machines/{{machine_id}}"
+
+# GET /v1/apps/{app_name}/machines — list machines
+[endpoints.list]
+method = "GET"
+url = "https://api.machines.dev/v1/apps/{{app_name}}/machines"
+
+# POST /v1/apps/{app_name}/machines/{machine_id}/stop — stop machine
+[endpoints.rollback]
+method = "POST"
+url = "https://api.machines.dev/v1/apps/{{app_name}}/machines/{{machine_id}}/stop"
+
+# Fly states: started, stopped, destroyed, pending
+[response_mapping]
+status_path = "state"
+id_path = "id"
+url_path = "name"
+error_path = "error"
+
+[defaults]
+internal_port = "8080"

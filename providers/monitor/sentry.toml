@@ -1,0 +1,10 @@
+[provider]
+id = "sentry"
+name = "Sentry"
+category = "monitor"
+version = "1.0.0"
+description = "Sentry log ingestion and alerting"
+
+[auth]
+type = "bearer"
+token_env = "SENTRY_API_KEY"

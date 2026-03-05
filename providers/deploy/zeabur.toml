@@ -1,0 +1,37 @@
+[provider]
+id = "zeabur"
+name = "Zeabur"
+category = "deploy"
+version = "1.0.0"
+description = "Zeabur serverless deployment platform"
+icon = "🦓"
+
+[auth]
+type = "bearer"
+token_env = "ZEABUR_API_KEY"
+token_ref = "zeabur_api_key"
+
+# POST deploy via API
+[endpoints.deploy]
+method = "POST"
+url = "https://gateway.zeabur.com/api/v1/projects/{{project_id}}/services/{{service_id}}/deploy"
+content_type = "application/json"
+
+# GET deployment status
+[endpoints.status]
+method = "GET"
+url = "https://gateway.zeabur.com/api/v1/projects/{{project_id}}/services/{{service_id}}/deployments/{{deploy_id}}"
+
+# GET list deployments
+[endpoints.list]
+method = "GET"
+url = "https://gateway.zeabur.com/api/v1/projects/{{project_id}}/services/{{service_id}}/deployments"
+
+# Zeabur states: DEPLOYING, RUNNING, STOPPED, ERROR
+[response_mapping]
+status_path = "status"
+url_path = "domain"
+id_path = "id"
+error_path = "error"
+
+[defaults]

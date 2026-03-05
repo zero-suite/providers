@@ -1,0 +1,38 @@
+[provider]
+id = "groq"
+name = "Groq"
+category = "cost"
+version = "1.0.0"
+description = "Groq LPU inference API usage and cost tracking"
+icon = "⚡"
+
+[auth]
+type = "bearer"
+token_env = "GROQ_API_KEY"
+token_ref = "groq_api_key"
+
+# Groq uses OpenAI-compatible endpoints
+[endpoints.costs]
+method = "GET"
+url = "https://api.groq.com/openai/v1/usage"
+
+[endpoints.costs.query]
+start_date = "{{start_date}}"
+end_date = "{{end_date}}"
+
+[endpoints.usage]
+method = "GET"
+url = "https://api.groq.com/openai/v1/usage/details"
+
+[endpoints.usage.query]
+start_date = "{{start_date}}"
+end_date = "{{end_date}}"
+
+[response_mapping]
+cost_path = "data"
+amount_path = "total_cost"
+model_path = "model"
+tokens_in_path = "input_tokens"
+tokens_out_path = "output_tokens"
+
+[defaults]

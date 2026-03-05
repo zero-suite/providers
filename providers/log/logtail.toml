@@ -1,0 +1,41 @@
+[provider]
+id = "logtail"
+name = "Logtail / Better Stack"
+category = "log"
+version = "1.0.0"
+description = "Better Stack log management and tailing"
+icon = "📋"
+
+[auth]
+type = "bearer"
+token_env = "LOGTAIL_TOKEN"
+token_ref = "logtail_token"
+
+# GET /v1/query — search logs
+[endpoints.logs]
+method = "GET"
+url = "https://in.logs.betterstack.com/api/v1/query"
+
+[endpoints.logs.query]
+query = "{{query}}"
+from = "{{start_date}}T00:00:00Z"
+to = "{{end_date}}T23:59:59Z"
+batch_size = "{{limit}}"
+order = "newest_first"
+
+# GET /v1/tail — real-time tail (returns latest logs)
+[endpoints.tail]
+method = "GET"
+url = "https://in.logs.betterstack.com/api/v1/tail"
+
+[endpoints.tail.query]
+batch_size = "{{limit}}"
+
+[response_mapping]
+log_path = "data"
+log_message_path = "attributes.message"
+log_level_path = "attributes.level"
+log_timestamp_path = "dt"
+log_source_path = "attributes.source"
+
+[defaults]

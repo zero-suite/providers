@@ -1,0 +1,55 @@
+[provider]
+id = "render"
+name = "Render"
+category = "deploy"
+version = "1.0.0"
+description = "Cloud platform — build and run apps with free TLS, global CDN, DDoS protection"
+icon = "🎨"
+
+[auth]
+type = "bearer"
+token_env = "RENDER_API_KEY"
+token_ref = "render_api_key"
+
+# POST /v1/services/{serviceId}/deploys — trigger deployment
+[endpoints.deploy]
+method = "POST"
+url = "https://api.render.com/v1/services/{{service_id}}/deploys"
+body = '{"clearCache": "do_not_clear"}'
+content_type = "application/json"
+
+# GET /v1/services/{serviceId}/deploys/{deployId} — get deploy status
+[endpoints.status]
+method = "GET"
+url = "https://api.render.com/v1/services/{{service_id}}/deploys/{{deploy_id}}"
+
+# GET /v1/services/{serviceId}/deploys — list deployments
+[endpoints.list]
+method = "GET"
+url = "https://api.render.com/v1/services/{{service_id}}/deploys"
+
+[endpoints.list.query]
+limit = "{{limit}}"
+
+# Rollback: redeploy previous successful deploy
+[endpoints.rollback]
+method = "POST"
+url = "https://api.render.com/v1/services/{{service_id}}/deploys"
+body = '{"clearCache": "do_not_clear"}'
+content_type = "application/json"
+
+# GET deploy logs
+[endpoints.logs]
+method = "GET"
+url = "https://api.render.com/v1/services/{{service_id}}/deploys/{{deploy_id}}/logs"
+
+# Render states: created, queued, build_in_progress, build_failed, deploy_in_progress, deployed, canceled
+[response_mapping]
+status_path = "status"
+id_path = "id"
+error_path = "error"
+logs_path = "logs"
+log_message_path = "message"
+log_timestamp_path = "timestamp"
+
+[defaults]

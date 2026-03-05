@@ -1,0 +1,51 @@
+[provider]
+id = "cloudflare-pages"
+name = "Cloudflare Pages"
+category = "deploy"
+version = "1.0.0"
+description = "Edge-first web app deployment on Cloudflare"
+icon = "☁️"
+
+[auth]
+type = "bearer"
+token_env = "CLOUDFLARE_API_TOKEN"
+token_ref = "cloudflare_api_token"
+
+# POST /client/v4/accounts/{account_id}/pages/projects/{project_name}/deployments
+[endpoints.deploy]
+method = "POST"
+url = "https://api.cloudflare.com/client/v4/accounts/{{account_id}}/pages/projects/{{project_name}}/deployments"
+content_type = "application/json"
+
+# GET deployment status
+[endpoints.status]
+method = "GET"
+url = "https://api.cloudflare.com/client/v4/accounts/{{account_id}}/pages/projects/{{project_name}}/deployments/{{deploy_id}}"
+
+# GET list deployments
+[endpoints.list]
+method = "GET"
+url = "https://api.cloudflare.com/client/v4/accounts/{{account_id}}/pages/projects/{{project_name}}/deployments"
+
+# GET deployment logs
+[endpoints.logs]
+method = "GET"
+url = "https://api.cloudflare.com/client/v4/accounts/{{account_id}}/pages/projects/{{project_name}}/deployments/{{deploy_id}}/history/logs"
+
+# Rollback: redeploy a previous deployment
+[endpoints.rollback]
+method = "POST"
+url = "https://api.cloudflare.com/client/v4/accounts/{{account_id}}/pages/projects/{{project_name}}/deployments/{{deploy_id}}/rollback"
+
+# Cloudflare states: active, idle, failure, success
+[response_mapping]
+status_path = "result.latest_stage.status"
+url_path = "result.url"
+id_path = "result.id"
+error_path = "errors.0.message"
+logs_path = "result.stages"
+log_message_path = "name"
+log_level_path = "status"
+log_timestamp_path = "started_on"
+
+[defaults]

@@ -1,0 +1,49 @@
+[provider]
+id = "convex"
+name = "Convex"
+category = "cost"
+version = "1.0.0"
+description = "Convex backend usage tracking — function calls, DB reads/writes, file storage"
+icon = "⚡"
+
+[auth]
+type = "bearer"
+token_env = "CONVEX_DEPLOY_KEY"
+token_ref = "convex_deploy_key"
+
+# GET /api/usage — overall usage summary
+[endpoints.usage]
+method = "GET"
+url = "https://api.convex.dev/api/usage"
+
+[endpoints.usage.query]
+start = "{{start_date}}"
+end = "{{end_date}}"
+
+# GET /api/usage/by_day — daily breakdown
+[endpoints.usage_by_day]
+method = "GET"
+url = "https://api.convex.dev/api/usage/by_day"
+
+[endpoints.usage_by_day.query]
+start = "{{start_date}}"
+end = "{{end_date}}"
+
+[response_mapping]
+# Convex usage fields
+function_calls_path = "function_calls"
+db_reads_path = "database_reads"
+db_writes_path = "database_writes"
+storage_bytes_path = "file_storage_bytes"
+bandwidth_bytes_path = "bandwidth_bytes"
+action_compute_path = "action_compute_ms"
+# Total cost in USD cents (if available)
+cost_cents_path = "cost_cents"
+
+[defaults]
+# Convex free tier limits (as of 2025)
+# function_calls_free = 1000000  # 1M/month
+# db_reads_free = 4000000        # 4M/month
+# db_writes_free = 2000000       # 2M/month
+# file_storage_free_gb = 1
+# bandwidth_free_gb = 5

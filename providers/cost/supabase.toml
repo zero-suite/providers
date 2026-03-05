@@ -1,0 +1,29 @@
+[provider]
+id = "supabase"
+name = "Supabase"
+category = "cost"
+version = "1.0.0"
+description = "Supabase project usage — compute, storage, egress, MAU"
+icon = "⚡"
+
+[auth]
+type = "bearer"
+token_env = "SUPABASE_ACCESS_TOKEN"
+token_ref = "supabase_access_token"
+
+# GET /v1/organizations/{org_id}/usage — resource usage metrics
+[endpoints.usage]
+method = "GET"
+url = "https://api.supabase.com/v1/organizations/{{org_id}}/usage"
+
+# GET /v1/organizations/{org_id}/billing/addons — billing addons
+[endpoints.billing]
+method = "GET"
+url = "https://api.supabase.com/v1/organizations/{{org_id}}/billing/addons"
+
+# Usage response: usage.{compute,storage,egress,monthly_active_users}
+[response_mapping]
+cost_path = "usage"
+amount_path = "usage"
+
+[defaults]

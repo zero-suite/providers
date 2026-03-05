@@ -1,0 +1,52 @@
+[provider]
+id = "railway"
+name = "Railway"
+category = "deploy"
+version = "1.0.0"
+description = "Infrastructure platform — deploy from GitHub with instant rollbacks"
+icon = "🚂"
+
+[auth]
+type = "bearer"
+token_env = "RAILWAY_TOKEN"
+token_ref = "railway_token"
+
+# GraphQL: serviceInstanceDeployV2 mutation
+[endpoints.deploy]
+method = "POST"
+url = "https://backboard.railway.app/graphql/v2"
+body = '{"query": "mutation { serviceInstanceDeployV2(serviceId: \"{{service_id}}\", environmentId: \"{{environment_id}}\") }"}'
+content_type = "application/json"
+
+# GraphQL: query deployment status
+[endpoints.status]
+method = "POST"
+url = "https://backboard.railway.app/graphql/v2"
+body = '{"query": "query { deployment(id: \"{{deploy_id}}\") { id status createdAt updatedAt } }"}'
+content_type = "application/json"
+
+# GraphQL: serviceInstanceRedeploy mutation (rollback)
+[endpoints.rollback]
+method = "POST"
+url = "https://backboard.railway.app/graphql/v2"
+body = '{"query": "mutation { serviceInstanceRedeploy(serviceId: \"{{service_id}}\", environmentId: \"{{environment_id}}\") }"}'
+content_type = "application/json"
+
+# GraphQL: query deployment logs
+[endpoints.logs]
+method = "POST"
+url = "https://backboard.railway.app/graphql/v2"
+body = '{"query": "query { deploymentLogs(deploymentId: \"{{deploy_id}}\") { message severity timestamp } }"}'
+content_type = "application/json"
+
+# Railway states: SUCCESS, BUILDING, DEPLOYING, FAILED, CRASHED, REMOVED
+[response_mapping]
+status_path = "data.deployment.status"
+id_path = "data.serviceInstanceDeployV2"
+error_path = "errors.0.message"
+logs_path = "data.deploymentLogs"
+log_message_path = "message"
+log_level_path = "severity"
+log_timestamp_path = "timestamp"
+
+[defaults]

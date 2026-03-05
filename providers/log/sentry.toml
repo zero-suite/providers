@@ -1,0 +1,39 @@
+[provider]
+id = "sentry"
+name = "Sentry"
+category = "log"
+version = "1.0.0"
+description = "Sentry error tracking and performance monitoring"
+icon = "🐛"
+
+[auth]
+type = "bearer"
+token_env = "SENTRY_AUTH_TOKEN"
+token_ref = "sentry_auth_token"
+
+# GET /api/0/projects/{org}/{project}/issues/
+[endpoints.logs]
+method = "GET"
+url = "https://sentry.io/api/0/projects/{{org}}/{{project_name}}/issues/"
+
+[endpoints.logs.query]
+query = "{{query}}"
+sort = "date"
+limit = "{{limit}}"
+
+# GET /api/0/projects/{org}/{project}/events/
+[endpoints.events]
+method = "GET"
+url = "https://sentry.io/api/0/projects/{{org}}/{{project_name}}/events/"
+
+[endpoints.events.query]
+limit = "{{limit}}"
+
+[response_mapping]
+log_path = ""
+log_message_path = "title"
+log_level_path = "level"
+log_timestamp_path = "lastSeen"
+log_source_path = "project.slug"
+
+[defaults]

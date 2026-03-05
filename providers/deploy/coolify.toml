@@ -1,0 +1,56 @@
+[provider]
+id = "coolify"
+name = "Coolify"
+category = "deploy"
+version = "1.0.0"
+description = "Self-hosted PaaS — deploy any app to your own servers"
+icon = "🧊"
+
+[auth]
+type = "bearer"
+token_env = "COOLIFY_TOKEN"
+token_ref = "coolify_token"
+
+# POST /api/v1/deploy triggers deploy by UUID
+[endpoints.deploy]
+method = "POST"
+url = "{{base_url}}/api/v1/deploy"
+body = '{"uuid": "{{app_id}}"}'
+content_type = "application/json"
+
+# GET /api/v1/applications/{uuid} returns app status + fqdn
+[endpoints.status]
+method = "GET"
+url = "{{base_url}}/api/v1/applications/{{app_id}}"
+
+# GET /api/v1/applications/{uuid}/deployments lists deploys
+[endpoints.list]
+method = "GET"
+url = "{{base_url}}/api/v1/applications/{{app_id}}/deployments"
+
+# Rollback: redeploy a previous commit via deploy endpoint
+[endpoints.rollback]
+method = "POST"
+url = "{{base_url}}/api/v1/deploy"
+body = '{"uuid": "{{app_id}}"}'
+content_type = "application/json"
+
+# GET /api/v1/applications/{uuid}/logs returns container logs
+[endpoints.logs]
+method = "GET"
+url = "{{base_url}}/api/v1/applications/{{app_id}}/logs"
+
+[endpoints.logs.query]
+lines = "{{limit}}"
+
+[response_mapping]
+status_path = "status"
+url_path = "fqdn"
+id_path = "uuid"
+error_path = "error"
+logs_path = "logs"
+log_message_path = "message"
+log_timestamp_path = "timestamp"
+
+[defaults]
+base_url = "http://localhost:8000"

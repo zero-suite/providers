@@ -1,0 +1,51 @@
+[provider]
+id = "digitalocean-app"
+name = "DigitalOcean App Platform"
+category = "deploy"
+version = "1.0.0"
+description = "DigitalOcean App Platform for full-stack deployments"
+icon = "🌊"
+
+[auth]
+type = "bearer"
+token_env = "DIGITALOCEAN_TOKEN"
+token_ref = "digitalocean_token"
+
+# POST /v2/apps/{app_id}/deployments
+[endpoints.deploy]
+method = "POST"
+url = "https://api.digitalocean.com/v2/apps/{{app_id}}/deployments"
+body = '{"force_build": true}'
+content_type = "application/json"
+
+# GET deployment status
+[endpoints.status]
+method = "GET"
+url = "https://api.digitalocean.com/v2/apps/{{app_id}}/deployments/{{deploy_id}}"
+
+# GET list deployments
+[endpoints.list]
+method = "GET"
+url = "https://api.digitalocean.com/v2/apps/{{app_id}}/deployments"
+
+[endpoints.list.query]
+per_page = "{{limit}}"
+
+# GET deployment logs
+[endpoints.logs]
+method = "GET"
+url = "https://api.digitalocean.com/v2/apps/{{app_id}}/deployments/{{deploy_id}}/logs"
+
+[endpoints.logs.query]
+type = "BUILD"
+
+# DigitalOcean states: PENDING, BUILDING, DEPLOYING, ACTIVE, SUPERSEDED, ERROR
+[response_mapping]
+status_path = "deployment.phase"
+url_path = "deployment.live_url"
+id_path = "deployment.id"
+error_path = "deployment.progress.error_steps.0.reason.message"
+logs_path = "historic_urls"
+log_message_path = "url"
+
+[defaults]

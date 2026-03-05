@@ -1,0 +1,66 @@
+[provider]
+id = "heroku"
+name = "Heroku"
+category = "deploy"
+version = "1.0.0"
+description = "Heroku cloud application platform"
+icon = "🟣"
+
+[auth]
+type = "bearer"
+token_env = "HEROKU_API_KEY"
+token_ref = "heroku_api_key"
+
+# POST /apps/{app_id}/builds — trigger build
+[endpoints.deploy]
+method = "POST"
+url = "https://api.heroku.com/apps/{{project_id}}/builds"
+body = '{"source_blob": {"url": "{{source_url}}", "version": "{{commit}}"}}'
+content_type = "application/json"
+
+[endpoints.deploy.headers]
+Accept = "application/vnd.heroku+json; version=3"
+
+# GET release/build status
+[endpoints.status]
+method = "GET"
+url = "https://api.heroku.com/apps/{{project_id}}/builds/{{deploy_id}}"
+
+[endpoints.status.headers]
+Accept = "application/vnd.heroku+json; version=3"
+
+# GET list releases
+[endpoints.list]
+method = "GET"
+url = "https://api.heroku.com/apps/{{project_id}}/releases"
+
+[endpoints.list.headers]
+Accept = "application/vnd.heroku+json; version=3"
+Range = "version ..; max={{limit}}, order=desc"
+
+# POST rollback
+[endpoints.rollback]
+method = "POST"
+url = "https://api.heroku.com/apps/{{project_id}}/releases"
+body = '{"release": "{{deploy_id}}"}'
+content_type = "application/json"
+
+[endpoints.rollback.headers]
+Accept = "application/vnd.heroku+json; version=3"
+
+# GET log drains
+[endpoints.logs]
+method = "GET"
+url = "https://api.heroku.com/apps/{{project_id}}/log-sessions"
+
+[endpoints.logs.headers]
+Accept = "application/vnd.heroku+json; version=3"
+
+# Heroku states: pending, succeeded, failed
+[response_mapping]
+status_path = "status"
+url_path = "app.web_url"
+id_path = "id"
+error_path = "output_stream_url"
+
+[defaults]

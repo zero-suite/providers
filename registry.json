@@ -1,0 +1,349 @@
+{
+  "version": "1",
+  "providers": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "category": "cost",
+      "description": "Claude AI API usage and cost tracking",
+      "toml": "providers/cost/anthropic.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "category": "cost",
+      "description": "Cohere AI API usage and cost tracking",
+      "toml": "providers/cost/cohere.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "convex",
+      "name": "Convex",
+      "category": "cost",
+      "description": "Convex backend usage tracking \u2014 function calls, DB reads/writes, file storage",
+      "toml": "providers/cost/convex.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "cost",
+      "description": "ElevenLabs text-to-speech usage and credit tracking",
+      "toml": "providers/cost/elevenlabs.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "category": "cost",
+      "description": "Fireworks AI inference API usage and cost tracking",
+      "toml": "providers/cost/fireworks.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "google-gemini",
+      "name": "Google Gemini",
+      "category": "cost",
+      "description": "Google AI (Gemini) API usage and quota tracking",
+      "toml": "providers/cost/google-gemini.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "category": "cost",
+      "description": "Groq LPU inference API usage and cost tracking",
+      "toml": "providers/cost/groq.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "category": "cost",
+      "description": "Mistral AI API usage and cost tracking",
+      "toml": "providers/cost/mistral.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "category": "cost",
+      "description": "OpenAI API usage tracking (GPT-4, GPT-3.5, DALL-E, Whisper, Embeddings)",
+      "toml": "providers/cost/openai.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "category": "cost",
+      "description": "OpenRouter AI gateway usage and cost tracking",
+      "toml": "providers/cost/openrouter.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "category": "cost",
+      "description": "Perplexity AI API usage and cost tracking",
+      "toml": "providers/cost/perplexity.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "replicate",
+      "name": "Replicate",
+      "category": "cost",
+      "description": "Replicate model hosting usage and cost tracking",
+      "toml": "providers/cost/replicate.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "cost",
+      "description": "Supabase project usage \u2014 compute, storage, egress, MAU",
+      "toml": "providers/cost/supabase.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "together-ai",
+      "name": "Together AI",
+      "category": "cost",
+      "description": "Together AI GPU cloud usage and cost tracking",
+      "toml": "providers/cost/together-ai.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cloudflare-pages",
+      "name": "Cloudflare Pages",
+      "category": "deploy",
+      "description": "Edge-first web app deployment on Cloudflare",
+      "toml": "providers/deploy/cloudflare-pages.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "coolify",
+      "name": "Coolify",
+      "category": "deploy",
+      "description": "Self-hosted PaaS \u2014 deploy any app to your own servers",
+      "toml": "providers/deploy/coolify.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "deno-deploy",
+      "name": "Deno Deploy",
+      "category": "deploy",
+      "description": "Deno Deploy global serverless platform",
+      "toml": "providers/deploy/deno-deploy.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "digitalocean-app",
+      "name": "DigitalOcean App Platform",
+      "category": "deploy",
+      "description": "DigitalOcean App Platform for full-stack deployments",
+      "toml": "providers/deploy/digitalocean-app.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fly",
+      "name": "Fly.io",
+      "category": "deploy",
+      "description": "Run apps close to users \u2014 Machines API for global deployment",
+      "toml": "providers/deploy/fly.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "github-pages",
+      "name": "GitHub Pages",
+      "category": "deploy",
+      "description": "Static site hosting via GitHub Pages + Actions",
+      "toml": "providers/deploy/github-pages.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "heroku",
+      "name": "Heroku",
+      "category": "deploy",
+      "description": "Heroku cloud application platform",
+      "toml": "providers/deploy/heroku.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "category": "deploy",
+      "description": "Web platform for modern sites \u2014 build, deploy, scale",
+      "toml": "providers/deploy/netlify.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "railway",
+      "name": "Railway",
+      "category": "deploy",
+      "description": "Infrastructure platform \u2014 deploy from GitHub with instant rollbacks",
+      "toml": "providers/deploy/railway.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "category": "deploy",
+      "description": "Cloud platform \u2014 build and run apps with free TLS, global CDN, DDoS protection",
+      "toml": "providers/deploy/render.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "deploy",
+      "description": "Frontend cloud platform \u2014 deploy with zero config",
+      "toml": "providers/deploy/vercel.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "zeabur",
+      "name": "Zeabur",
+      "category": "deploy",
+      "description": "Zeabur serverless deployment platform",
+      "toml": "providers/deploy/zeabur.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "axiom",
+      "name": "Axiom",
+      "category": "log",
+      "description": "Axiom serverless log analytics",
+      "toml": "providers/log/axiom.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "datadog-logs",
+      "name": "Datadog Logs",
+      "category": "log",
+      "description": "Datadog log search and analytics",
+      "toml": "providers/log/datadog-logs.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "logtail",
+      "name": "Logtail / Better Stack",
+      "category": "log",
+      "description": "Better Stack log management and tailing",
+      "toml": "providers/log/logtail.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "papertrail",
+      "name": "Papertrail",
+      "category": "log",
+      "description": "SolarWinds Papertrail cloud log management",
+      "toml": "providers/log/papertrail.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "railway",
+      "name": "Railway",
+      "category": "log",
+      "description": "Railway deployment logs via GraphQL API",
+      "toml": "providers/log/railway.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "category": "log",
+      "description": "Render service logs",
+      "toml": "providers/log/render.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "log",
+      "description": "Sentry error tracking and performance monitoring",
+      "toml": "providers/log/sentry.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "log",
+      "description": "Vercel deployment and runtime logs",
+      "toml": "providers/log/vercel.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "axiom",
+      "name": "Axiom",
+      "category": "monitor",
+      "description": "Axiom structured log storage and query",
+      "toml": "providers/monitor/axiom.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "betterstack",
+      "name": "Better Stack",
+      "category": "monitor",
+      "description": "Better Stack (Logtail) log ingestion and uptime monitoring",
+      "toml": "providers/monitor/betterstack.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "betteruptime",
+      "name": "Better Uptime",
+      "category": "monitor",
+      "description": "Better Stack uptime monitoring and status pages",
+      "toml": "providers/monitor/betteruptime.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "checkly",
+      "name": "Checkly",
+      "category": "monitor",
+      "description": "Checkly API and browser monitoring",
+      "toml": "providers/monitor/checkly.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "category": "monitor",
+      "description": "Datadog log ingestion and alerting",
+      "toml": "providers/monitor/datadog.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pingdom",
+      "name": "Pingdom",
+      "category": "monitor",
+      "description": "SolarWinds Pingdom website monitoring",
+      "toml": "providers/monitor/pingdom.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "posthog",
+      "name": "Posthog",
+      "category": "monitor",
+      "description": "Posthog log ingestion and alerting",
+      "toml": "providers/monitor/posthog.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "monitor",
+      "description": "Sentry log ingestion and alerting",
+      "toml": "providers/monitor/sentry.toml",
+      "version": "1.0.0"
+    },
+    {
+      "id": "uptimerobot",
+      "name": "UptimeRobot",
+      "category": "monitor",
+      "description": "UptimeRobot uptime monitoring",
+      "toml": "providers/monitor/uptimerobot.toml",
+      "version": "1.0.0"
+    }
+  ]
+}

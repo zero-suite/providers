@@ -1,0 +1,58 @@
+[provider]
+id = "vercel"
+name = "Vercel"
+category = "deploy"
+version = "1.0.0"
+description = "Frontend cloud platform — deploy with zero config"
+icon = "▲"
+
+[auth]
+type = "bearer"
+token_env = "VERCEL_TOKEN"
+token_ref = "vercel_token"
+
+# POST /v6/deployments — create a new deployment
+[endpoints.deploy]
+method = "POST"
+url = "https://api.vercel.com/v6/deployments"
+body = '{"name": "{{project_name}}", "project": "{{project_id}}", "gitMetadata": {"commitRef": "{{branch}}", "commitSha": "{{commit}}"}}'
+content_type = "application/json"
+
+# GET /v6/deployments/{id} — get deployment status
+[endpoints.status]
+method = "GET"
+url = "https://api.vercel.com/v6/deployments/{{deploy_id}}"
+
+# GET /v6/deployments — list deployments for project
+[endpoints.list]
+method = "GET"
+url = "https://api.vercel.com/v6/deployments"
+
+[endpoints.list.query]
+projectId = "{{project_id}}"
+limit = "{{limit}}"
+
+# Rollback: redeploy a previous deployment
+[endpoints.rollback]
+method = "POST"
+url = "https://api.vercel.com/v6/deployments"
+body = '{"name": "{{project_name}}", "project": "{{project_id}}", "deploymentId": "{{deploy_id}}"}'
+content_type = "application/json"
+
+# GET /v6/deployments/{id}/events — deployment build logs/events
+[endpoints.logs]
+method = "GET"
+url = "https://api.vercel.com/v6/deployments/{{deploy_id}}/events"
+
+# Vercel states: QUEUED, BUILDING, READY, ERROR, CANCELED
+[response_mapping]
+status_path = "readyState"
+url_path = "url"
+id_path = "id"
+error_path = "error.message"
+logs_path = "events"
+log_message_path = "payload.text"
+log_level_path = "type"
+log_timestamp_path = "created"
+
+[defaults]

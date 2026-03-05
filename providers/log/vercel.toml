@@ -1,0 +1,15 @@
+[provider]
+id = "vercel"
+name = "Vercel"
+category = "log"
+version = "1.0.0"
+description = "Vercel deployment and runtime logs"
+icon = "▲"
+
+[auth]
+type = "bearer"
+token_env = "VERCEL_TOKEN"
+
+[endpoints.logs]
+method = "GET"
+url = "https://api.vercel.com/v2/deployments/{{deployment_id}}/events"

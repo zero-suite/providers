@@ -1,0 +1,50 @@
+[provider]
+id = "anthropic"
+name = "Anthropic"
+category = "cost"
+version = "1.0.0"
+description = "Claude AI API usage and cost tracking"
+icon = "🤖"
+
+[auth]
+type = "header"
+token_env = "ANTHROPIC_ADMIN_KEY"
+token_ref = "anthropic_admin_key"
+header_name = "x-api-key"
+
+# GET /v1/organizations/cost_report — daily cost breakdown
+[endpoints.costs]
+method = "GET"
+url = "https://api.anthropic.com/v1/organizations/cost_report"
+
+[endpoints.costs.query]
+starting_at = "{{start_date}}T00:00:00Z"
+ending_at = "{{end_date}}T23:59:59Z"
+bucket_width = "1d"
+
+[endpoints.costs.headers]
+anthropic-version = "2023-06-01"
+
+# GET /v1/organizations/usage_report/messages — token-level usage
+[endpoints.usage]
+method = "GET"
+url = "https://api.anthropic.com/v1/organizations/usage_report/messages"
+
+[endpoints.usage.query]
+starting_at = "{{start_date}}T00:00:00Z"
+ending_at = "{{end_date}}T23:59:59Z"
+bucket_width = "1d"
+
+[endpoints.usage.headers]
+anthropic-version = "2023-06-01"
+
+# Cost report: data[].results[].amount is the spend (string, in USD)
+# Usage report: data[].results[] has token counts per model
+[response_mapping]
+cost_path = "data"
+amount_path = "results.0.amount"
+model_path = "results.0.model"
+tokens_in_path = "results.0.uncached_input_tokens"
+tokens_out_path = "results.0.output_tokens"
+
+[defaults]

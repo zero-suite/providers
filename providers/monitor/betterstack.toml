@@ -1,0 +1,20 @@
+[provider]
+id = "betterstack"
+name = "Better Stack"
+category = "monitor"
+version = "1.0.0"
+description = "Better Stack (Logtail) log ingestion and uptime monitoring"
+icon = "📊"
+
+[auth]
+type = "bearer"
+token_env = "BETTERSTACK_TOKEN"
+token_ref = "betterstack_token"
+
+[endpoints.query]
+method = "GET"
+url = "https://logs.betterstack.com/api/v1/query"
+
+[endpoints.sources]
+method = "GET"
+url = "https://logs.betterstack.com/api/v1/sources"

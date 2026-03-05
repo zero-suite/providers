@@ -1,0 +1,10 @@
+[provider]
+id = "posthog"
+name = "Posthog"
+category = "monitor"
+version = "1.0.0"
+description = "Posthog log ingestion and alerting"
+
+[auth]
+type = "bearer"
+token_env = "POSTHOG_API_KEY"

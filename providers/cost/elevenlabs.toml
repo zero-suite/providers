@@ -1,0 +1,20 @@
+[provider]
+id = "elevenlabs"
+name = "ElevenLabs"
+category = "cost"
+version = "1.0.0"
+description = "ElevenLabs text-to-speech usage and credit tracking"
+icon = "🔊"
+
+[auth]
+type = "api_key"
+header = "xi-api-key"
+token_env = "ELEVENLABS_API_KEY"
+
+[endpoints.usage]
+method = "GET"
+url = "https://api.elevenlabs.io/v1/user/subscription"
+
+[response_mapping]
+character_count_path = "character_count"
+character_limit_path = "character_limit"

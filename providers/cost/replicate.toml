@@ -1,0 +1,36 @@
+[provider]
+id = "replicate"
+name = "Replicate"
+category = "cost"
+version = "1.0.0"
+description = "Replicate model hosting usage and cost tracking"
+icon = "🔁"
+
+[auth]
+type = "bearer"
+token_env = "REPLICATE_API_TOKEN"
+token_ref = "replicate_api_token"
+
+[endpoints.costs]
+method = "GET"
+url = "https://api.replicate.com/v1/billing"
+
+[endpoints.costs.query]
+start_date = "{{start_date}}"
+end_date = "{{end_date}}"
+
+[endpoints.usage]
+method = "GET"
+url = "https://api.replicate.com/v1/predictions"
+
+[endpoints.usage.query]
+created_after = "{{start_date}}T00:00:00Z"
+
+[response_mapping]
+cost_path = "results"
+amount_path = "metrics.predict_time"
+model_path = "model"
+tokens_in_path = "metrics.input_token_count"
+tokens_out_path = "metrics.output_token_count"
+
+[defaults]

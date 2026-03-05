@@ -1,0 +1,15 @@
+[provider]
+id = "render"
+name = "Render"
+category = "log"
+version = "1.0.0"
+description = "Render service logs"
+icon = "⚙"
+
+[auth]
+type = "bearer"
+token_env = "RENDER_API_KEY"
+
+[endpoints.logs]
+method = "GET"
+url = "https://api.render.com/v1/services/{{service_id}}/logs"
